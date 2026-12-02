@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+
+    <title>pixelblast</title>
+
+    <meta name="viewport" content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="full-screen" content="yes"/>
+    <meta name="screen-orientation" content="portrait"/>
+    <meta name="x5-fullscreen" content="true"/>
+    <meta name="360-fullscreen" content="true"/>
+
+    <meta name="renderer" content="webkit"/>
+    <meta name="force-rendering" content="webkit"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+
+    <link rel="stylesheet" type="text/css" href="./style.css?__pbv=bmx0o3cgu"/>
+    <link rel="icon" href="favicon.ico"/>
+  <script>
+(function(){
+  var V="bmx0atfjh";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  if (/[?]diag=1/.test(location.search)) {
+    var box = document.createElement('div');
+    box.id = '__pb_diag';
+    box.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:rgba(0,0,0,.86);color:#0f0;font:11px/1.35 monospace;padding:4px 6px;pointer-events:none;white-space:pre-wrap;max-height:34vh;overflow:hidden;';
+    (function attach(){
+      if (document.body) { document.body.appendChild(box); }
+      else setTimeout(attach, 100);
+    })();
+    setInterval(function(){
+      try {
+        var pb = window.__pb;
+        if (!pb || !pb.refillLog) { box.textContent='DIAG: waiting for game...'; return; }
+        var log = pb.refillLog();
+        var lines = log.map(function(r){
+          if (r.balls) return 'col'+r.col+' ['+r.balls.join(' ')+'] '+(r.full?'FULL':'HOLE');
+          return JSON.stringify(r).slice(0,80);
+        });
+        box.textContent = 'AMMO GRID (v1.0)\n'+lines.join('\n');
+      } catch(e) { box.textContent='DIAG ERR '+e.message; }
+    }, 400);
+  }
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0bnwif";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0bvhcp";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0ctwzk";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0dkbpk";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0e6em0";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0jmm2d";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0k956w";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0ka39i";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0koiri";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0lms7i";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0ms8ob";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0nrdgh";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0nt83y";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0nwndd";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0nzegl";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0o0h81";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var V="bmx0o1132";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+<meta http-equiv="Cache-Control" content="no-cache"/>
+<script>
+(function(){
+  var V="bmx0o3cgu";
+  function bust(u){
+    try{
+      if(typeof u!=='string') return u;
+      if(/^(data|blob):/i.test(u)) return u;
+      if(u.indexOf('__pbv=')>=0) return u;
+      if(!/\.(js|json|css|png|jpg|jpeg|webp|bin)(\?|$)/i.test(u)) return u;
+      return u + (u.indexOf('?')>=0 ? '&' : '?') + '__pbv=' + V;
+    }catch(e){ return u; }
+  }
+  try{
+    var oo=XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open=function(m,u){ if(arguments.length>=2) arguments[1]=bust(arguments[1]); return oo.apply(this,arguments); };
+  }catch(e){}
+  try{
+    var of=window.fetch;
+    window.fetch=function(i,init){
+      if(typeof i==='string') i=bust(i);
+      else if(i && i.url) i=new Request(bust(i.url), i);
+      return of.call(this,i,init);
+    };
+  }catch(e){}
+  try{
+    var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
+    if(d && d.set) Object.defineProperty(HTMLImageElement.prototype,'src',{
+      get:d.get, set:function(v){ return d.set.call(this,bust(v)); }, configurable:true
+    });
+  }catch(e){}
+})();
+</script>
+</head>
+  <body>
+    <div id="GameDiv" cc_exact_fit_screen="false">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" width="432" height="960" tabindex="99"></canvas>
+      </div>
+    </div>
+    <script>
+    // 竖屏 432x960 自适应：引擎会在启动时改画布内联样式，这里持续纠正，
+    // 保证任何窗口尺寸下画面都完整居中、不裁切、不过度放大。
+    (function () {
+      function fit() {
+        var d = document.getElementById('GameDiv');
+        if (!d) return;
+        var maxW = 420; // 桌面上限，避免画面过大占满整屏
+        var scale = Math.min(
+          (window.innerWidth  * 0.96) / 432,
+          (window.innerHeight * 0.92) / 960,
+          maxW / 432
+        );
+        var w = Math.floor(432 * scale);
+        var h = Math.floor(960 * scale);
+        d.style.setProperty('width', w + 'px', 'important');
+        d.style.setProperty('height', h + 'px', 'important');
+        d.style.setProperty('margin', '0 auto', 'important');
+        var box = document.getElementById('Cocos3dGameContainer');
+        var cv = document.getElementById('GameCanvas');
+        if (box) { box.style.setProperty('width', '100%', 'important'); box.style.setProperty('height', '100%', 'important'); }
+        if (cv)  { cv.style.setProperty('width', '100%', 'important');  cv.style.setProperty('height', '100%', 'important'); }
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+      // 引擎异步初始化后会覆盖样式，前 8 秒持续纠正
+      var n = 0, t = setInterval(function () { fit(); if (++n > 53) clearInterval(t); }, 150);
+    })();
+    </script>
+    <!-- Polyfills bundle. -->
+
+<script src="src/polyfills.bundle.js?__pbv=bmx0o3cgu" charset="utf-8"> </script>    
+
+
+<!-- SystemJS support. -->
+<script src="src/system.bundle.js?__pbv=bmx0o3cgu" charset="utf-8"> </script>
+
+<!-- Import map -->
+<script src="src/import-map.json?__pbv=bmx0o3cgu" type="systemjs-importmap" charset="utf-8"> </script>
+
+<script>
+    System.import('./index.js?__pbv=bmx0o3cgu').catch(function(err) { console.error(err); })
+</script>
+  </body>
+</html>
