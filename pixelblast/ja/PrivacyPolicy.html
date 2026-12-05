@@ -7,26 +7,36 @@
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
-  body { margin:0; padding:32px 20px 64px; background:#0f1230; color:#eef0ff;
+  body { margin:0; padding:28px 16px 56px; background:#0d1830; color:#eaf2ff;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP","Noto Sans SC",Roboto,sans-serif;
-    line-height:1.75; font-size:15px; }
-  .wrap { max-width:760px; margin:0 auto; background:#1b1f45; border-radius:16px;
-    padding:36px 30px 44px; box-shadow:0 12px 40px rgba(0,0,0,.35); }
-  h1 { font-size:22px; margin:0 0 6px; color:#fff; }
-  .brand { font-size:13px; color:#9fa8d8; margin-bottom:26px; letter-spacing:.5px; }
-  .body { white-space:pre-wrap; word-break:break-word; color:#dfe3ff; }
-  .body p { margin:0 0 12px; }
-  .nav { margin-top:32px; padding-top:20px; border-top:1px solid #343a6b; font-size:13px; }
-  .nav a { color:#8fd3ff; text-decoration:none; margin-right:16px; }
+    line-height:1.8; font-size:15px; }
+  .wrap { max-width:760px; margin:0 auto; }
+  .doctype { display:flex; align-items:center; gap:12px; background:#123c6b;
+    border-left:6px solid #4da3ff; border-radius:10px; padding:14px 18px; margin-bottom:18px; }
+  .doctype .tag { font-size:12px; letter-spacing:2px; font-weight:700; color:#4da3ff; }
+  .doctype .no { margin-left:auto; font-size:13px; color:#eaf2ff; opacity:.7; }
+  .card { background:#16274a; border-radius:16px; padding:30px 28px 34px;
+    box-shadow:0 12px 40px rgba(0,0,0,.28); }
+  h1 { font-size:24px; margin:0 0 6px; color:#fff; }
+  .brand { font-size:13px; color:#4da3ff; margin-bottom:24px; letter-spacing:.4px; }
+  .body { white-space:pre-wrap; word-break:break-word; color:#eaf2ff; }
+  .nav { margin-top:30px; padding-top:20px; border-top:1px solid #123c6b; font-size:15px; }
+  .nav a { color:#4da3ff; text-decoration:none; margin-right:18px; display:inline-block; padding:6px 0; }
+  .nav a.alt { color:#b9c2da; }
   .nav a:hover { text-decoration:underline; }
-  @media (max-width:520px){ body{padding:16px 12px 40px} .wrap{padding:24px 18px 32px} h1{font-size:19px} }
+  @media (max-width:520px){ body{padding:16px 10px 40px} .card{padding:22px 18px 26px} h1{font-size:20px} .nav a{display:block} }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>プライバシーポリシー</h1>
-  <div class="brand">ピクセルブラスト</div>
-  <div class="body">プライバシーポリシー — ピクセルブラスト
+  <div class="doctype">
+    <span class="tag">PRIVACY POLICY · 日本語</span>
+    <span class="no">01 / 02</span>
+  </div>
+  <div class="card">
+    <h1>プライバシーポリシー</h1>
+    <div class="brand">ピクセルブラスト</div>
+    <div class="body">プライバシーポリシー — ピクセルブラスト
 施行日：2026年11月20日
 
 Grand Vision Heavy Industry Limited（以下「当社」）は、TikTokプラットフォーム上でミニゲーム「ピクセルブラスト」を運営しています。
@@ -50,7 +60,11 @@ Grand Vision Heavy Industry Limited（以下「当社」）は、TikTokプラッ
 Grand Vision Heavy Industry Limited
 中国香港特別行政区九龍広東道西33号中国香港シティ2棟8階602室
 Email: zhiyi32191848@gmail.com</div>
-  <div class="nav"><a href="./index.html">← 戻る</a></div>
+    <div class="nav">
+      <a href="./TermsOfService.html">利用規約を読む →</a>
+      <a class="alt" href="./index.html">← 法務ページへ戻る</a>
+    </div>
+  </div>
 </div>
 </body>
 </html>
